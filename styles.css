@@ -23,6 +23,7 @@ body {
     top: 0;
     background: rgba(0,0,0,0.9);
     z-index: 1000;
+    backdrop-filter: blur(2px);
 }
 
 .header-inner {
@@ -94,17 +95,21 @@ body {
 
 
 .section {
-    padding: 100px 0;
+    padding: 120px 0;
 }
 
 .section h2 {
     margin-bottom: 20px;
-    font-size: 32px;
+    font-size: 36px;
+    font-weight: 700;
 }
 
 .section-text {
-    margin-bottom: 30px;
-    color: #ccc;
+    margin-bottom: 38px;
+    max-width: 550px;
+    font-size: 16px;
+    color: #bbb;
+    line-height: 1.7;
 }
 
 .dark {
@@ -113,17 +118,48 @@ body {
 
 .features {
     display: flex;
-    gap: 20px;
+    gap: 25px;
     flex-wrap: wrap;
 }
 
 .feature {
-    background: #222;
-    padding: 20px;
+    background: linear-gradient(145deg, #1a1a1a, #2e2e2e);
+    padding: 25px 30px;
+    min-height: 80px;
     flex: 1;
     min-width: 200px;
-    border-radius: 10px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
+
+.feature::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #ffd000;
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.feature h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    font-size: 13px;
+    color: #aaa;
+}
+
+
 
 .cards {
     display: grid;
@@ -136,10 +172,16 @@ body {
     padding: 20px;
     border-radius: 10px;
     transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
 }
 
 .card img {
@@ -149,11 +191,32 @@ body {
     height: 500px;
 }
 
+.card span::before {
+    content: "от ";
+    font-size: 14px;
+    color: #aaa;
+}
+
 .card span {
     display: block;
+    font-size: 18px;
     margin-top: 10px;
     color: #ffd000;
-    font-weight: bold;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 208, 0, 0.2);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.05), transparent);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.card:hover::after {
+    opacity: 1;
 }
 
 .footer {
